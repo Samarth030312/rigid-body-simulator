@@ -22,9 +22,9 @@ struct described in [architecture/MATLAB](architecture/MATLAB.md).
 
 | Model | State | Size |
 |---|---|---|
-| Die | `[r_C; V_C; R(:); ω^b]` | 18 |
-| 3R arm | `[q; q̇]` | 6 |
-| Four-bar | `[θ₁; θ̇₁]` | 2 |
+| Die | $[\mathbf{r}_C;\ \mathbf{V}_C;\ R(:);\ \omega^{b}]$ | 18 |
+| 3R arm | $[q;\ \dot q]$ | 6 |
+| Four-bar | $[\theta_1;\ \dot\theta_1]$ | 2 |
 
 The linkage has two numbers because a four-bar has one degree of freedom: the other seven
 angles and positions are solved from the loop-closure constraint at every sample rather
@@ -35,8 +35,8 @@ of drifting.
 
 Any three-angle description of orientation has a configuration where two of the angles
 describe the same rotation and the rates blow up. A tumbling die reaches that
-configuration routinely. Carrying the rotation matrix and integrating `Ṙ = R[ω^b ×]` has no
-such point. The price is that numerical error slowly spoils `RᵀR = I`, so after every step
+configuration routinely. Carrying the rotation matrix and integrating $\dot R = R[\omega^{b}\times]$ has no
+such point. The price is that numerical error slowly spoils $R^{\top}R = I$, so after every step
 the matrix is replaced by the nearest proper rotation and the size of that correction is
 recorded in `solver.maxCorrection` — it is typically 10⁻⁷ over a whole throw.
 

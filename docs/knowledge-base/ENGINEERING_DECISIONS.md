@@ -66,7 +66,7 @@ Status: accepted.
 
 ## ADR-0008 — The rotation matrix is the orientation state
 
-Orientation is integrated as the 3×3 matrix with `Ṙ = R [ω^b ×]`, and the rotation block is
+Orientation is integrated as the 3×3 matrix with $\dot R = R\,[\omega^{b}\times]$, and the rotation block is
 projected back onto SO(3) after every step. Euler angles are outputs only.
 
 Three angles are a minimal description but have a singularity, and a tumbling die reaches

@@ -8,10 +8,10 @@ works listed in [`knowledge-base/REFERENCES.md`](knowledge-base/REFERENCES.md).
 ## 1. Orientation is a rotation matrix
 
 A rigid body needs six numbers: three for where it is and three for how it is turned. The
-three orientation numbers are stored as a 3×3 rotation matrix `^A_B[R]` whose columns are
-the body axes written in world coordinates, so that `^A r = ^A_B[R] ^B r` converts body
+three orientation numbers are stored as a 3×3 rotation matrix ${}^{A}_{B}R$ whose columns are
+the body axes written in world coordinates, so that ${}^{A}\mathbf{r} = {}^{A}_{B}R\,{}^{B}\mathbf{r}$ converts body
 components into world components. The matrix has nine entries and six constraints
-(`RᵀR = I`, `det R = +1`), which is why it never runs into the singularity that any
+($R^{\top}R = I$, $\det R = +1$), which is why it never runs into the singularity that any
 three-angle description has.
 
 Three angles are still the natural thing to *type*, so the code builds a rotation from any
@@ -30,48 +30,46 @@ expressed in the current body frame.
 
 ## 2. Angular velocity comes from the derivative of that matrix
 
-Angular velocity is not the derivative of three angles. Differentiating `RᵀR = I` shows that
-`Ṙ Rᵀ` and `Rᵀ Ṙ` are both skew-symmetric, and each skew matrix is a vector in disguise:
+Angular velocity is not the derivative of three angles. Differentiating $R^{\top}R = I$ shows that
+$\dot R\,R^{\top}$ and $R^{\top}\dot R$ are both skew-symmetric, and each skew matrix is a vector in disguise:
 
-```
-[Ω]_R = Ṙ Rᵀ  ->  ω^s   components along the fixed axes
-[Ω]_L = Rᵀ Ṙ  ->  ω^b   components along the body axes,  ω^s = R ω^b
-```
+$$[\Omega]_R = \dot R\,R^{\top} \;\to\; \omega^{s} \quad \text{components along the fixed axes}$$
 
-Running this backwards, `Ṙ = R [ω^b ×]`, is how orientation is advanced in time. The tests
-compute `Ṙ` by central differences of an analytically known orientation history and compare
-the recovered `ω^s` and `ω^b` with the closed-form rate maps for X–Y–Z and Z–Y–Z angles.
+$$[\Omega]_L = R^{\top}\dot R \;\to\; \omega^{b} \quad \text{components along the body axes}, \quad \omega^{s} = R\,\omega^{b}$$
+
+Running this backwards, $\dot R = R\,[\omega^{b}\times]$, is how orientation is advanced in time. The tests
+compute $\dot R$ by central differences of an analytically known orientation history and compare
+the recovered $\omega^{s}$ and $\omega^{b}$ with the closed-form rate maps for X–Y–Z and Z–Y–Z angles.
 
 Velocity and acceleration of a point of the body follow by differentiating
-`^A p = ^A O_B + R ^B p` once and twice, which produces the familiar five terms —
+${}^{A}\mathbf{p} = {}^{A}O_B + R\,{}^{B}\mathbf{p}$ once and twice, which produces the familiar five terms —
 origin, tangential, centripetal, Coriolis and relative. Each is checked against finite
 differences of the position itself.
 
 ## 3. Mass and inertia
 
 Mass is one number; the distribution of that mass is a symmetric positive-definite 3×3
-matrix, `^B[I]_C = −∫[r][r] ρ dV`, taken about the centre of mass and expressed in the body
-frame, where it is constant. Changing frame is a similarity transform, `R [I] Rᵀ`; moving
+matrix, ${}^{B}[I]_C = -\int [r][r]\,\rho\,\mathrm{d}V$, taken about the centre of mass and expressed in the body
+frame, where it is constant. Changing frame is a similarity transform, $R\,[I]\,R^{\top}$; moving
 the reference point is the parallel-axis theorem. `test_inertia` does not trust the
 formulas: it discretises the defining integral over a grid of mass elements and compares,
 which also pins down the sign convention of the products of inertia.
 
-A cube is the special case `a = b = c` of a rectangular block, and its inertia is isotropic,
-`(m a²/6) I`. That has a consequence the simulator relies on for a test: for an isotropic
-body `ω × [I] ω = 0`, so a tumbling cube with no applied moment spins about a fixed axis at
+A cube is the special case $a = b = c$ of a rectangular block, and its inertia is isotropic,
+$(m a^{2}/6)\,I$. That has a consequence the simulator relies on for a test: for an isotropic
+body $\omega \times [I]\,\omega = 0$, so a tumbling cube with no applied moment spins about a fixed axis at
 constant rate, and the exact orientation at any later time is known in closed form.
 
 ## 4. Newton and Euler
 
 Two equations, in the two frames that make each of them simple:
 
-```
-m a_C = F                                 in the inertial frame
-[I]_C ω̇^b = M_C − ω^b × [I]_C ω^b          about the centre of mass, in the body frame
-```
+$$m\,\mathbf{a}_C = \mathbf{F} \qquad \text{in the inertial frame}$$
+
+$$[I]_C\,\dot\omega^{b} = M_C - \omega^{b} \times [I]_C\,\omega^{b} \qquad \text{about the centre of mass, in the body frame}$$
 
 The cross term is the one that makes a thrown object tumble rather than spin tidily. The
-body frame is used for the second equation because `[I]_C` is constant there; the price is
+body frame is used for the second equation because $[I]_C$ is constant there; the price is
 the cross term, and the sign of it is checked independently by confirming that the rate of
 change of angular momentum in world coordinates equals the applied moment.
 

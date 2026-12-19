@@ -8,7 +8,7 @@ Status: **FROZEN — 2026-09-21** (layering and folder contract). Conventions:
 | Layer | Folder | Responsibility | May depend on |
 |---|---|---|---|
 | 1 Mathematical foundations | `core/math/` | skew matrices, rotation matrices, Euler angles, axis–angle, SO(3) checks | base MATLAB |
-| 2 Kinematics | `core/kinematics/` | point position/velocity/acceleration, angular velocity, `Ṙ` | 1 |
+| 2 Kinematics | `core/kinematics/` | point position/velocity/acceleration, angular velocity, $\dot R$ | 1 |
 | 3 Dynamics | `core/dynamics/` | inertia, gravity, Newton–Euler rigid-body derivative, energy/momentum | 1–2 |
 | 4 Integration | `core/integration/` | RK4 fixed step (+ SO(3) projection hook), ode45 wrapper, logging | 1 |
 | 5 Applications | `dice/`, `robot/`, `fourbar/` | model parameters, initial states, application physics, simulation drivers | 1–4 |

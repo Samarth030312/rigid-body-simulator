@@ -13,8 +13,8 @@ by the suite described in [`VALIDATION.md`](VALIDATION.md).
 | Rotations about space-fixed axes | `rbsim.math.rotSpaceFixed` | closed-form matrices and a second construction |
 | Angular velocity, both frames | `rbsim.body.angularVelocityFromRdot` | `test_angular_velocity` |
 | Newton's equation | `rbsim.body.derivative` | exact projectile |
-| Euler's equation | `rbsim.body.derivative` | symmetric top, `d(H)/dt = M` |
-| Equations of motion driving the kinematics | `rbsim.solver.rk4` with `Ṙ = R[ω^b×]` | convergence and `ode45` agreement |
+| Euler's equation | `rbsim.body.derivative` | symmetric top, $d(H)/dt = M$ |
+| Equations of motion driving the kinematics | `rbsim.solver.rk4` with $\dot R = R[\omega^{b}\times]$ | convergence and `ode45` agreement |
 | Mass and cube inertia | `rbsim.body.inertiaCube` | discretised definition |
 | Gravity | `rbsim.dice.dynamics` | projectile and energy tests |
 | Initial position and orientation | `rbsim.dice.initialState` | `test_dice` |
