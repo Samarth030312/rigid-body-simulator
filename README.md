@@ -121,6 +121,29 @@ docs/                        the pages above
 scripts/validation/          repository hygiene, also run in CI
 ```
 
+## Who it's for
+
+Anyone learning three-dimensional rigid-body dynamics hands-on and wanting to check the
+result against physics rather than take it on faith:
+
+- **Mechanical engineers** — inertia tensors, Newton–Euler equations, mechanism kinematics,
+  and the joint reaction forces on a four-bar linkage.
+- **Robotics students** — recursive Newton–Euler inverse dynamics for a planar 3R manipulator,
+  the mass matrix for forward dynamics, and free / constant-torque / PD / computed-torque control.
+- **Controls and CS engineers** — a tested simulation core (118 tests against closed-form
+  answers and conservation laws) with no toolbox dependency, head-less and scriptable.
+
+## Related labs
+
+Part of a series of first-principles control and mechatronics labs — each one builds the rig
+or model, writes the control, identifies the plant, and measures how far the model was off:
+
+- [steval-edukit](https://github.com/Samarth030312/steval-edukit) — STM32F401RE rotary inverted pendulum (Furuta): energy swing-up, LQR and PID
+- [rhino-rmcs-2303-dc-servo-control](https://github.com/Samarth030312/rhino-rmcs-2303-dc-servo-control) — Rhino RMCS-2303 DC servo over Modbus: speed and position control
+- [arduino-temperature-control-lab](https://github.com/Samarth030312/arduino-temperature-control-lab) — thermal process control, on-off through PID
+- [arduino-water-level-control-lab](https://github.com/Samarth030312/arduino-water-level-control-lab) — tank level control with ultrasonic sensing
+- [pneumatic-circuits-openmodelica](https://github.com/Samarth030312/pneumatic-circuits-openmodelica) — ISO 6358 pneumatic circuits in OpenModelica
+
 ## Licence
 
 MIT — see [LICENSE](LICENSE). No third-party code is vendored; see
